@@ -4,6 +4,7 @@
   --site-paper: #f8f9f7;
   --site-white: #ffffff;
   --site-ink: #1d302f;
+  --site-heading: #663845;
   --site-muted: #556660;
   --site-accent: #2d756f;
   --site-accent-dark: #1a5955;
@@ -127,7 +128,7 @@ body.page-layout-full #quarto-content main.content { padding: 0; margin: 0; }
   border-top: 1px solid var(--site-line);
 }
 .content-section h2 {
-  color: var(--site-accent-dark);
+  color: var(--site-heading);
   font-size: clamp(2.1rem, 3.8vw, 3.15rem);
   line-height: 1.16;
   margin: .7rem 0 1.5rem;
@@ -160,7 +161,7 @@ body.page-layout-full #quarto-content main.content { padding: 0; margin: 0; }
 .topic-entry p { color: var(--site-muted); font-size: .95rem; }
 .pub-list { margin-top: 2.2rem; }
 .pub-list h3 {
-  color: var(--site-accent-dark);
+  color: var(--site-heading);
   font-size: 1.58rem;
   margin: 2.3rem 0 .55rem;
   border-bottom: 1px solid var(--site-line);
