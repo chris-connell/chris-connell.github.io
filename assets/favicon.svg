@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#142d41"/><path d="M11 43 Q19 14 32 32 T53 20" fill="none" stroke="#8ed8cc" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Spherical A3 Coxeter complex with a highlighted fundamental Weyl chamber</title>
+  <style>
+    .reflecting-circles { stroke: #663845; }
+    @media (prefers-color-scheme: dark) {
+      .reflecting-circles { stroke: #d1b3be; }
+    }
+  </style>
+  <!-- Orthographic projection along (4, .65, .3) of the six reflecting
+       great circles x = ±y, y = ±z, x = ±z. Transparent background. -->
+  <path fill="#568f88" d="M27.99 33.82 L29.39 32.43 L30.81 31.04 L32.23 29.65 L33.65 28.28 L35.07 26.93 L36.46 25.61 L37.82 24.33 L39.15 23.11 L40.44 21.93 L41.66 20.83 L42.83 19.79 L43.93 18.83 L44.73 21.07 L45.40 23.43 L45.93 25.88 L46.31 28.39 L46.54 30.94 L46.61 33.50 L46.54 36.04 L46.31 38.55 L45.93 40.98 L45.40 43.32 L44.73 45.54 L43.93 47.62 L42.83 46.87 L41.66 46.02 L40.44 45.09 L39.15 44.07 L37.82 42.98 L36.46 41.82 L35.07 40.59 L33.65 39.32 L32.23 37.99 L30.81 36.63 L29.39 35.23 Z"/>
+  <g class="reflecting-circles" fill="none" stroke="#663845" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="25" stroke-width="2"/>
+    <path stroke-width="1.8" d="M30.67 7.04 A25 14.573 -93.04 0 1 33.33 56.96 M29.45 56.87 A25 20.229 95.85 0 1 34.55 7.13 M14.13 49.48 A25 1.523 135.63 0 1 49.87 14.52 M49.66 49.69 A25 4.133 45.05 0 1 14.34 14.31 M7.28 28.29 A25 16.096 -171.48 0 1 56.72 35.71 M56.63 27.73 A25 18.706 -9.84 0 1 7.37 36.27"/>
+  </g>
+</svg>
