@@ -813,7 +813,55 @@ Book · Thesis (Ph.D.)–University of Michigan · 1999
 <section id="teaching" class="level2 content-section">
 <h2 data-anchor-id="teaching">Teaching &amp; talks</h2>
 <p>I teach and advise students in mathematics and give research and expository lectures in geometry, dynamics, and related areas.</p>
-<p>For current course information, see the <a href="https://math.indiana.edu/">Department of Mathematics</a>.</p>
+<p>See the <a href="https://sisjee.iu.edu/sisigps-prd/web/igps/course/search/?inst=IUBLA" id="iu-course-search">IU Bloomington schedule of classes</a>. Search for Connell in the keyword filter.</p>
+<script>
+(() => {
+  const link = document.getElementById("iu-course-search");
+  const localDate = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Indiana/Indianapolis",
+    year: "numeric", month: "numeric", day: "numeric"
+  });
+
+  // Bloomington calendar (BL-ACA-H21). Use UTC for arithmetic on calendar
+  // dates so daylight saving changes never shift a term boundary.
+  const dayMs = 86400000;
+  function springStart(year) {
+    // The first Monday on or after January 7.
+    const jan7 = new Date(Date.UTC(year, 0, 7));
+    const daysToMonday = (8 - jan7.getUTCDay()) % 7;
+    return jan7.getTime() + daysToMonday * dayMs;
+  }
+
+  function currentTerm(now) {
+    const [month, day, year] = localDate.format(now).split("/").map(Number);
+    const today = Date.UTC(year, month - 1, day);
+    const springEnd = springStart(year) + (16 * 7 + 4) * dayMs;
+    const summerEnd = springEnd + 12 * 7 * dayMs;
+    // Fall finals end the Friday before three full weeks of winter break.
+    const fallEnd = springStart(year + 1) - (3 * 7 + 3) * dayMs;
+
+    // Keep each term through finals. During breaks show the next schedule.
+    if (today <= springEnd) return [year, "Spring", 2];
+    if (today <= summerEnd) return [year, "Summer", 5];
+    if (today <= fallEnd) return [year, "Fall", 8];
+    return [year + 1, "Spring", 2];
+  }
+
+  function updateSchedule() {
+    const [year, season, suffix] = currentTerm(new Date());
+    const url = new URL(link.href);
+    url.searchParams.set("strm", 4000 + 10 * (year - 2000) + suffix);
+    if (link.href === url.href) return;
+    link.href = url.href;
+    link.textContent = `IU Bloomington schedule of classes for ${season} ${year}`;
+  }
+  updateSchedule();
+  window.addEventListener("pageshow", updateSchedule);
+  window.addEventListener("focus", updateSchedule);
+  link.addEventListener("pointerdown", updateSchedule);
+  link.addEventListener("click", updateSchedule);
+})();
+</script>
 </section>
 <section id="contact" class="level2 content-section contact-section">
 <h2 data-anchor-id="contact">Contact</h2>
